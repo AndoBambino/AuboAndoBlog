@@ -4,13 +4,18 @@
 // import viteLogo from './assets/vite.svg'
 import './App.css'
 import Router from './components/router'
+import Footer from './components/footer'
+import { ViewTransition } from 'react'
 
 function App() {
   // const [count, setCount] = useState(0)
 
   return (
     <>
-      <router-element></router-element>
+      <ViewTransition>
+        <router-element></router-element>
+      </ViewTransition>
+      <footer-element></footer-element>
       {/* <section id="section">
         <div className="hero">
 
