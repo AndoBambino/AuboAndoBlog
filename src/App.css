@@ -1,0 +1,249 @@
+/* MY VARS */
+
+.nav {
+  display: flex;
+  place-content: space-around;
+  margin: 0.5em;
+}
+
+.nav > * {
+  position: relative;
+  background-color: crimson;
+  color: #111;
+  font-weight: 600;
+  padding: 0.5em;
+  margin: 0.5em;
+  width: 100%;
+  text-align: center;
+  border-radius: 0.5em;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+/* .nav > *::before, .nav > *::after {
+  content: "";
+  position: absolute;
+
+  width: calc(100% + 0.5em);
+  height: calc(100% + 0.5em);
+  
+  translate: -50% -50%;
+  inset: 50% 0 0 50%;
+
+  border-radius: 0.5em;
+
+  opacity: 0;
+  background: conic-gradient(from var(--angle), red, yellow, green, blue, purple, yellow, red);
+  z-index: -1;
+  --angle: 0deg;
+
+  transition: 0.4s opacity ease;
+  animation: spin 5s linear infinite;
+}
+
+.nav > *::after {
+  filter: blur(0.5em);
+}
+
+
+.nav > *:hover::before, .nav > *:hover::after {
+  opacity: 1;
+} */
+
+.nav > .navActive::before, .navActive > .navActive::after {
+  content: "";
+  position: absolute;
+
+  width: calc(100% + 0.5em);
+  height: calc(100% + 0.5em);
+  
+  translate: -50% -50%;
+  inset: 50% 0 0 50%;
+
+  border-radius: 0.5em;
+
+  background: conic-gradient(from var(--angle), red, yellow, green, blue, purple, yellow, red);
+  z-index: -1;
+  --angle: 0deg;
+
+  animation: spin 5s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    --angle: 0deg;
+  }
+  to {
+    --angle: 360deg;
+  }
+}
+
+.list {
+  display: flex;
+  background-color: crimson;
+  padding: 0.5em;
+  overflow: hidden;
+}
+
+.list > * {
+  flex: 0 0 100%;
+}
+
+.parent {
+  display: flex;
+  gap: 20px;
+  padding-right: 20px;
+  animation: slide 10s linear infinite;
+}
+
+.child {
+  width: 100%;
+  color: #111;
+  background-color: cadetblue;
+}
+
+@keyframes slide {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
+.flex {
+  display: flex;
+  justify-content: center;
+}
+
+/* Start of list */
+
+.test {
+  display: flex;
+  flex-direction: column;
+  width: 70%;
+  align-self: center;
+  text-align: center;
+  background-color: cornflowerblue;
+  height: -webkit-fill-available;
+  place-content: center;
+}
+
+.list-item {
+  padding: 0.4em;
+  font-size: 300%;
+  font-weight: 900;
+  transition: transform 0.2s ease;
+  /* color: #8DFFF8; */
+}
+
+.list-item::before, .list-item::after {
+  content: attr(data-text);
+  position: absolute;
+  width: 50%;
+  height: 100%;
+  top: 5%;
+  left: 50%;
+  transform: skewY(-10deg) translate(0, -25%);
+
+  transition: transform 0.2s ease, opacity 0.1s ease, color 0.4s ease;
+  opacity: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  clip-path: polygon(
+    100% 0,
+    0 50%,
+    100% 100%
+  );
+
+  background: crimson;
+  color: transparent;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.list-item::after {
+  content: attr(data-text);
+  position: absolute;
+  height: 90%;
+
+  clip-path: polygon(
+    95% 15%,
+    20% 50%,
+    95% 95%
+  );
+
+  background: #ffffff;
+  z-index: 2;
+}
+
+.list-item:hover {
+  /* transform: skewY(0); */
+  color: #111 !important;
+  animation: wobble 10s ease-in-out infinite;
+}
+
+.list-item:hover::before,
+.list-item:hover::after {
+  opacity: 1;
+  transform: translateX(-50%);
+  color: crimson;
+}
+
+@keyframes wobble {
+  1% {
+    transform: skew(0);
+  }
+  33% {
+    transform: scale(1.05) rotate3d(1, 1, 1, 2deg) translateX(1%);
+  }
+  66% {
+    transform: scale(1.1) rotate3d(1, 1, 1, -2deg) translateX(-1%);
+  }
+}
+
+/* End of list */
+
+.max-width {
+  bottom: -1em;
+  position: absolute;
+  width: 100%;
+}
+
+.footer {
+  display: flex;
+  place-content: space-evenly;
+  place-self: center;
+  width: 100%;
+}
+
+.footer-child {
+  background-color: crimson;
+  border: 2px solid var(--bg);
+  padding: 1em;
+  width: 100%;
+  text-align: center;
+}
+
+img {
+  max-width: 50%;
+}
+
+.base {
+  margin: 1em 0 1em;
+}
+
+@media (max-width: 500px) {
+  .footer {
+    flex-direction: column;
+  }
+}
